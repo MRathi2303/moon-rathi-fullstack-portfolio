@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: moon-portfolio
+    env: node
+    plan: starter
+    buildCommand: npm ci
+    startCommand: sh -c "npm run db:init && npm start"
+    healthCheckPath: /api/health
+    autoDeploy: true

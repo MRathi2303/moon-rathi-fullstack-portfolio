@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>moon@blaze.portfolio: ~</title>
+  <meta name="description" content="Moon Rathi — Cloud Computing Student & DevOps Enthusiast" />
+  <meta name="author" content="Moon Rathi" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23111318'/><text x='12' y='66' font-size='52' fill='%234ade80' font-family='monospace'>&gt;_</text></svg>" />
+</head>
+<body>
+
+  <!-- ===================== FLOATING SUDO ADMIN BAR ===================== -->
+  <div class="sudo-bar" id="sudo-bar" hidden>
+    <div class="sudo-bar__info">
+      <span class="sudo-bar__badge">⚡ SUDO ADMIN MODE</span>
+      <span class="sudo-bar__hint">Click any text on the page to edit directly</span>
+    </div>
+    <div class="sudo-bar__actions">
+      <button class="sudo-btn sudo-btn--save" id="sudo-save">💾 Save Changes</button>
+      <button class="sudo-btn sudo-btn--reset" id="sudo-reset">🔄 Reset Defaults</button>
+      <button class="sudo-btn sudo-btn--exit" id="sudo-exit">❌ Exit Sudo</button>
+    </div>
+  </div>
+
+  <!-- ===================== CERTIFICATE VIEWER MODAL ===================== -->
+  <div class="miniterm-overlay" id="cert-modal" hidden>
+    <div class="miniterm cert-modal">
+      <header class="miniterm__bar">
+        <div class="miniterm__btns">
+          <span class="b close" id="cert-modal-close"></span>
+          <span class="b min"></span><span class="b max"></span>
+        </div>
+        <div class="miniterm__title" id="cert-modal-title">cert_viewer — bash</div>
+      </header>
+      <div class="cert-modal__body">
+        <div class="cert-modal__header">
+          <div class="cert-modal__icon" id="cert-icon-display">☁️</div>
+          <div>
+            <h3 class="cert-modal__name" id="cert-name-display">Cloud Foundations</h3>
+            <p class="cert-modal__issuer" id="cert-issuer-display">AWS Academy · Issued April 2026</p>
+          </div>
+        </div>
+        <div class="cert-preview-card">
+          <div class="cert-preview-card__top">
+            <span class="cert-preview-card__brand">OFFICIAL CERTIFICATE OF COMPLETION</span>
+            <span class="cert-preview-card__status ok">VERIFIED ✓</span>
+          </div>
+          <div class="cert-preview-card__content">
+            <p class="cert-preview-card__label">THIS CERTIFIES THAT</p>
+            <h2 class="cert-preview-card__recipient">Moon Rathi</h2>
+            <p class="cert-preview-card__desc">has successfully completed all coursework, labs, and practical examinations for</p>
+            <h4 class="cert-preview-card__cert-title" id="cert-card-title">Cloud Foundations</h4>
+          </div>
+          <div class="cert-preview-card__footer">
+            <span>ID: <code id="cert-id-display">AWS-ACAD-884920</code></span>
+            <span>ISSUED BY: <b id="cert-org-display">AWS Academy</b></span>
+          </div>
+        </div>
+        <div class="cert-modal__actions">
+          <a class="miniterm__btn miniterm__btn--mail" id="cert-verify-link" href="#" target="_blank" rel="noopener">
+            <span>Verify Credential ↗</span>
+          </a>
+          <button class="miniterm__btn miniterm__btn--close" id="cert-modal-done">close window</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== SUDO PASSWORD MODAL ===================== -->
+  <div class="miniterm-overlay" id="sudo-modal" hidden>
+    <div class="miniterm sudo-modal">
+      <header class="miniterm__bar">
+        <div class="miniterm__btns">
+          <span class="b close" id="sudo-modal-close"></span>
+          <span class="b min"></span><span class="b max"></span>
+        </div>
+        <div class="miniterm__title">sudo authentication — bash</div>
+      </header>
+      <div class="sudo-modal__body">
+        <div class="sudo-modal__msg">[sudo] password for moon:</div>
+        <form id="sudo-form" onsubmit="return false;">
+          <input type="password" id="sudo-pass-input" placeholder="Enter administrator password" autofocus />
+          <button type="submit" id="sudo-submit-btn" class="miniterm__btn miniterm__btn--mail">Authenticate</button>
+        </form>
+        <div class="sudo-modal__error" id="sudo-error" hidden>🔒 Access denied.</div>
+        <div class="sudo-modal__hint">Authentication is verified by the backend session.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== BOOT SCREEN (blaze.portfolio os) ===================== -->
+  <div class="boot" id="boot">
+    <div class="boot__grub" id="boot-grub">
+      <div class="grub__title">GNU GRUB&nbsp;&nbsp;version 2.12</div>
+      <div class="grub__menu">
+        <div class="grub__item is-sel" data-grub="normal">blaze.portfolio os</div>
+        <div class="grub__item" data-grub="recovery" id="grub-recovery">blaze.portfolio os (recovery mode)</div>
+        <div class="grub__item" data-grub="normal">Advanced options for blaze.portfolio os</div>
+        <div class="grub__item" data-grub="normal">Memory test (memtest86+x64)</div>
+      </div>
+      <div class="grub__hint">
+        Use ↑ and ↓ to select entry · Press <b>Enter</b> to boot.<br>
+        Booting in <span id="grub-count">3</span>s...
+      </div>
+    </div>
+    <div class="boot__splash" id="boot-splash" hidden>
+      <div class="splash__brand">blaze.portfolio<span id="splash-suffix"> os</span></div>
+      <div class="splash__dots"><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="splash__log" id="boot-log"></div>
+    </div>
+    <div class="boot__skip">press any key / click to skip</div>
+  </div>
+
+  <!-- ===================== LEFT DOCK ===================== -->
+  <aside class="dock" id="dock" aria-label="Application Launcher">
+    <button class="dock__ico" id="dock-files" data-app="Files" title="Admin Access">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <path d="M9 13h11l3.5 4H39a3 3 0 0 1 3 3v15a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3V16a3 3 0 0 1 3-3z" fill="#d9822b"/>
+        <rect x="6" y="20" width="36" height="18" rx="3" fill="#f3b34c"/>
+      </svg>
+    </button>
+    <button class="dock__ico" id="dock-terminal" data-app="Terminal" title="Interactive Bash Console (Press ~ or click)">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <rect x="5" y="7" width="38" height="34" rx="7" fill="#181b22"/>
+        <rect x="5" y="7" width="38" height="8" rx="7" fill="#20242d"/>
+        <path d="M13 23l6 5-6 5" fill="none" stroke="#4ade80" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <line x1="23" y1="34" x2="33" y2="34" stroke="#4ade80" stroke-width="2.6" stroke-linecap="round"/>
+      </svg>
+    </button>
+    <span class="dock__sep"></span>
+    <button class="dock__ico" data-app="Trash" data-toast="Trash is empty." title="Trash">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <rect x="3" y="3" width="42" height="42" rx="11" fill="#3a3a42"/>
+        <g fill="#cfd3d8"><rect x="14" y="15" width="20" height="3.2" rx="1.6"/><rect x="20" y="11" width="8" height="3.4" rx="1.7"/><path d="M16 19.5h16l-1.3 16.6a2.3 2.3 0 0 1-2.3 2.1h-6.8a2.3 2.3 0 0 1-2.3-2.1z"/></g>
+        <g stroke="#3a3a42" stroke-width="1.7" stroke-linecap="round"><line x1="21" y1="24" x2="21.5" y2="33"/><line x1="24" y1="24" x2="24" y2="33"/><line x1="27" y1="24" x2="26.5" y2="33"/></g>
+      </svg>
+    </button>
+  </aside>
+
+  <!-- ===================== INTERACTIVE BASH TERMINAL MODAL ===================== -->
+  <div class="miniterm-overlay" id="interactive-term-modal" hidden>
+    <div class="miniterm interactive-term">
+      <header class="miniterm__bar">
+        <div class="miniterm__btns">
+          <span class="b close" id="interterm-close"></span>
+          <span class="b min"></span><span class="b max"></span>
+        </div>
+        <div class="miniterm__title">bash — interactive console</div>
+        <div class="miniterm__spacer"></div>
+        <div class="miniterm__hint" style="font-size:0.7rem;color:#777">Type 'help' for commands</div>
+      </header>
+      <div class="interactive-term__body" id="interterm-body">
+        <div class="interterm-welcome">
+          <span class="g">blaze.portfolio os — Interactive Terminal v2.4</span><br/>
+          Type <span class="g">cd &lt;section&gt;</span> to navigate (e.g. <code class="ok">cd projects</code>, <code class="ok">cd skills</code>, <code class="ok">cd sudo</code>).<br/>
+          Type <span class="g">help</span> to list all commands. Press <span class="g">Esc</span> or type <span class="g">exit</span> to close.
+        </div>
+        <div class="interterm-history" id="interterm-history"></div>
+        <div class="interterm-input-line">
+          <span class="prompt"><span class="u">moon</span><span class="at">@</span><span class="h">blaze.portfolio</span><span class="c">:</span><span class="p">~</span><span class="d">$</span></span>
+          <input type="text" id="interterm-input" autocomplete="off" spellcheck="false" placeholder="Type a command (e.g. cd projects, sudo, help)..." autofocus />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- hire.sh popup -->
+  <div class="miniterm-overlay" id="miniterm" hidden>
+    <div class="miniterm">
+      <header class="miniterm__bar">
+        <div class="miniterm__btns">
+          <span class="b close" id="miniterm-close"></span>
+          <span class="b min"></span><span class="b max"></span>
+        </div>
+        <div class="miniterm__title">hire.sh — bash</div>
+        <div class="miniterm__spacer"></div>
+      </header>
+      <pre class="miniterm__body" id="miniterm-out"></pre>
+      <div class="miniterm__actions" id="miniterm-actions" hidden>
+        <a class="miniterm__btn miniterm__btn--mail"
+           href="mailto:moonrathi111@gmail.com?subject=Let's%20talk%20—%20Opportunity&body=Hi%20Moon%2C%0A%0AI%20ran%20your%20hire.sh%20and%20I%27d%20like%20to%20connect.%0A%0A">📧 Mail Me</a>
+        <button class="miniterm__btn miniterm__btn--close" id="miniterm-done">close</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" hidden></div>
+
+  <!-- ===================== TOP PANEL ===================== -->
+  <div class="panel" id="panel">
+    <span class="panel__activities">Activities</span>
+    <span class="panel__app" id="panel-app" role="button" tabindex="0" title="Open Interactive CLI Console">Terminal ▸</span>
+    <span class="panel__clock" id="clock">--:--</span>
+    <span class="panel__tray">
+      <span class="tray__ico" id="tray-sudo" title="Click to toggle Sudo Admin Mode" style="cursor:pointer;color:var(--green)">⚡ sudo</span>
+      <span class="tray__ico" title="Network">▰</span>
+      <span class="tray__ico" title="Sound">◂))</span>
+      <span class="tray__ico" title="Power">⏻</span>
+    </span>
+  </div>
+
+  <!-- ===================== DESKTOP ===================== -->
+  <main class="desktop">
+
+    <!-- ── MAIN TERMINAL: Hero + Nav ── -->
+    <section class="term" id="top">
+      <header class="term__bar" id="term-bar" role="button" tabindex="0" title="Click to open Interactive Terminal">
+        <div class="term__btns">
+          <span class="b close"></span><span class="b min"></span><span class="b max"></span>
+        </div>
+        <div class="term__title">moon@blaze.portfolio: ~</div>
+        <div class="term__spacer"></div>
+        <span class="term__run">click to open interactive terminal ▸</span>
+      </header>
+
+      <nav class="term__tabs" aria-label="Portfolio Sections">
+        <a href="#about"     class="tab-link" data-section="about">about</a>
+        <a href="#education" class="tab-link" data-section="education">education</a>
+        <a href="#projects"  class="tab-link" data-section="projects">projects</a>
+        <a href="#skills"    class="tab-link" data-section="skills">skills</a>
+        <a href="#certs"     class="tab-link" data-section="certs">certs</a>
+        <a href="#contact"   class="tab-link" data-section="contact">contact</a>
+        <a class="term__tabs-cv" href="#" download>resume.pdf ↓</a>
+      </nav>
+
+      <div class="term__body">
+        <!-- whoami -->
+        <div class="reveal-block">
+          <div class="cmd"><span class="prompt"><span class="u">moon</span><span class="at">@</span><span class="h">blaze.portfolio</span><span class="c">:</span><span class="p">~</span><span class="d">$</span></span> whoami</div>
+          <p class="out hero__name" id="edit-hero-name">Moon&nbsp;Rathi <span class="muted" id="edit-hero-title">— Cloud Computing &amp; DevOps Enthusiast</span></p>
+        </div>
+
+        <!-- cat intro -->
+        <div class="reveal-block">
+          <div class="cmd"><span class="prompt"><span class="u">moon</span><span class="at">@</span><span class="h">blaze.portfolio</span><span class="c">:</span><span class="p">~</span><span class="d">$</span></span> cat intro.txt</div>
+          <p class="out" id="edit-hero-bio">
+            B.Tech CS student specializing in Cloud Computing with hands-on experience building cloud-native 
+            applications and automated infrastructure on <b>AWS</b>. Experienced in <b>CI/CD pipelines</b> and 
+            <b>Infrastructure as Code</b>—eager to build secure, scalable, production-ready systems.
+          </p>
+          <p class="out tags">
+            <span class="tag tag--ok">🟢 open to full-time &amp; internships</span>
+            <span class="tag">AWS Academy · Cloud Foundations</span>
+            <span class="tag">KodeKloud · 100 Days of Cloud</span>
+          </p>
+        </div>
+
+        <!-- ls links -->
+        <div class="reveal-block">
+          <div class="cmd"><span class="prompt"><span class="u">moon</span><span class="at">@</span><span class="h">blaze.portfolio</span><span class="c">:</span><span class="p">~</span><span class="d">$</span></span> ls ~/links</div>
+          <div class="out socials">
+            <a class="social" href="https://github.com/MRathi2303" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" class="social__svg gh"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222 0 1.606-.014 2.898-.014 3.293 0 .322.216.694.825.576C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+              <span>github.com/MRathi2303</span>
+            </a>
+            <a class="social" href="https://linkedin.com/in/moon-rathi" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" class="social__svg li"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+              <span>linkedin.com/in/moon-rathi</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="cmd cmd--last reveal-block"><span class="prompt"><span class="u">moon</span><span class="at">@</span><span class="h">blaze.portfolio</span><span class="c">:</span><span class="p">~</span><span class="d">$</span></span> <span class="cursor">█</span></div>
+      </div>
+    </section>
+
+    <!-- ── ABOUT ── -->
+    <div id="about" class="anchor-scroll"></div>
+    <div class="sec-card js-card" data-cmd="cat about.md" data-title="about.md — bash">
+      <div class="sec-card__bar">
+        <div class="sec-card__btns"><span class="b close"></span><span class="b min"></span><span class="b max"></span></div>
+        <div class="sec-card__title">about.md — bash</div>
+        <div class="sec-card__spacer"></div>
+        <div class="sec-card__pid">PID 1042</div>
+      </div>
+      <div class="sec-card__body">
+        <div class="sec-card__cmdline">
+          <span class="prompt"><span class="u">moon</span><span class="at">@</span><span class="h">blaze.portfolio</span><span class="c">:</span><span class="p">~</span><span class="d">$</span></span>
+          <span class="js-typewriter"></span><span class="cursor js-caret">█</span>
+        </div>
+        <div class="sec-card__output" hidden>
+          <div class="out about">
+            <p id="edit-about-text">
+              I learned AWS primarily through hands-on projects — designing and deploying cloud infrastructure 
+              while gaining practical experience with <b>Terraform, Docker, GitHub Actions,</b> and <b>Linux</b>. 
+              I focus on building robust, automated pipelines and managing infrastructure securely.
+            </p>
+            <table class="kv">
+              <tr><td>role</td>    <td id="edit-about-role">Cloud Computing / DevOps</td></tr>
+              <tr><td>focus</td>   <td id="edit-about-focus">AWS · IaC · CI/CD · Automation</td></tr>
+              <tr><td>university</td><td id="edit-about-uni">IILM University, Greater Noida</td></tr>
+              <tr><td>location</td><td id="edit-about-loc">Greater Noida, IN · Remote OK</td></tr>
+              <tr><td>status</td>  <td class="ok" id="edit-about-status">🟢 open to work</td></tr>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── EDUCATION ── -->
+    <div id="education" class="anchor-scroll"></div>
+    <div class="sec-card js-card" data-cmd="cat education.md" data-title="education.md — bash">
+      <div class="sec-card__bar">
+        <div class="sec-card__btns"><span class="b close"></span><span class="b min"></span><span class="b max"></span></div>
+        <div class="sec-card__title">education.md — bash</div>
+        <div class="sec-card__spacer"></div>
+        <div class="sec-card__pid">PID 1043</div>
+      </div>
+      <div class="sec-card__body">
+        <div class="sec-card__cmdline">
+          <span class="prompt"><span class="u">moon</span><span class="at">@</span><span class="h">blaze.portfolio</span><span class="c">:</span><span class="p">~</span><span class="d">$</span></span>
+          <span class="js-typewriter"></span><span class="cursor js-caret">█</span>
+        </div>
+        <div class="sec-card__output" hidden>
+          <div class="out edu">
+            <article class="edu__item">
+              <div class="edu__head">
+                <span class="edu__degree" id="edit-edu-degree">B.Tech — Computer Science &amp; Engineering</span>
+                <span class="edu__date" id="edit-edu-date">Aug 2023 – Present</span>
+              </div>
+              <div class="edu__inst" id="edit-edu-inst">IILM University · Greater Noida, IN</div>
+              <p class="edu__detail"><b>Specialization:</b> <span id="edit-edu-spec">Cloud Computing</span></p>
+              <p class="edu__detail"><b>GPA:</b> <span id="edit-edu-gpa">8.07 / 10.0</span></p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── PROJECTS (List View) ── -->
+    <div id="projects" class="anchor-scroll"></div>
+    <div class="sec-card js-card" data-cmd="ls -la ~/projects/" data-title="projects — bash">
+      <div class="sec-card__bar">
+        <div class="sec-card__btns"><span class="b close"></span><span class="b min"></span><span class="b max"></span></div>
+        <div class="sec-card__title">projects — bash</div>
+        <div class="sec-card__spacer"></div>
+        <div class="sec-card__pid">PID 1044</div>
+      </div>
+      <div class="sec-card__body">
+        <div class="sec-card__cmdline">
+          <span class="prompt"><span class="u">moon</span><span class="at">@</span><span class="h">blaze.portfolio</span><span class="c">:</span><span class="p">~</span><span class="d">$</span></span>
+          <span class="js-typewriter"></span><span class="cursor js-caret">█</span>
+        </div>
+        <div class="sec-card__output" hidden>
+          <div class="out projects projects--list">
+            <a class="proj" href="https://github.com/MRathi2303" target="_blank" rel="noopener">
+              <div class="proj__head">
+                <span class="proj__name" id="edit-p1-name">3-Tier AWS Architecture with Terraform</span>
+                <span class="proj__open">open ↗</span>
+              </div>
+              <p class="proj__desc" id="edit-p1-desc">High-availability 3-tier AWS architecture with modular Terraform across two AZs. Security-first routing via ALB → private EC2 → private RDS. Remote state management.</p>
+              <div class="proj__logos">
+                <span class="svc-icon svc-icon--ec2" title="AWS EC2 Elastic Compute">
+                  <svg viewBox="0 0 24 24"><path fill="#FF9900" d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-2 10h-4v4h-2v-4H7v-2h4V7h2v4h4v2z"/></svg>
+                </span>
+                <span class="svc-icon svc-icon--alb" title="AWS ALB Application Load Balancer">
+                  <svg viewBox="0 0 24 24"><path fill="#8C4FFF" d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+                </span>
+                <span class="svc-icon svc-icon--rds" title="AWS RDS Relational Database">
+                  <svg viewBox="0 0 24 24"><path fill="#2E27AD" d="M12 3c-4.97 0-9 1.79-9 4v10c0 2.21 4.03 4 9 4s9-1.79 9-4V7c0-2.21-4.03-4-9-4zm0 2c3.87 0 7 1.12 7 2s-3.13 2-7 2-7-1.12-7-2 3.13-2 7-2zm0 14c-3.87 0-7-1.12-7-2v-2.35c1.78.85 4.25 1.35 7 1.35s5.22-.5 7-1.35V17c0 .88-3.13 2-7 2z"/></svg>
+                </span>
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/terraform/terraform-original.svg" alt="Terraform" title="Terraform" />
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg" alt="Linux" title="Linux" />
+              </div>
+            </a>
+            <a class="proj" href="https://github.com/MRathi2303" target="_blank" rel="noopener">
+              <div class="proj__head">
+                <span class="proj__name" id="edit-p2-name">Serverless Receipt Processor</span>
+                <span class="proj__open">open ↗</span>
+              </div>
+              <p class="proj__desc" id="edit-p2-desc">Event-driven pipeline: S3 upload → Lambda → ECS Fargate (Dockerized Python) → DynamoDB + SES notification. Scale-to-zero cost model, CloudWatch monitoring.</p>
+              <div class="proj__logos">
+                <span class="svc-icon svc-icon--s3" title="AWS S3 Simple Storage">
+                  <svg viewBox="0 0 24 24"><path fill="#7AA116" d="M19 4H5c-1.11 0-2 .9-2 2v12c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 14H5V8h14v10zM7 10h10v2H7z"/></svg>
+                </span>
+                <span class="svc-icon svc-icon--lambda" title="AWS Lambda Serverless">
+                  <svg viewBox="0 0 24 24"><path fill="#FF9900" stroke="#FF9900" stroke-width="1" d="M18 4h-3.5L9.5 16.5 7 11H4v2h2l3.5 7.5H13L18 6v-2z"/></svg>
+                </span>
+                <span class="svc-icon svc-icon--ecs" title="AWS ECS Fargate Container">
+                  <svg viewBox="0 0 24 24"><path fill="#E25241" d="M12 2L2 7v10l10 5 10-5V7L12 2zm0 2.8l7 3.5v7l-7 3.5-7-3.5v-7l7-3.5z"/></svg>
+                </span>
+                <span class="svc-icon svc-icon--ddb" title="AWS DynamoDB NoSQL">
+                  <svg viewBox="0 0 24 24"><path fill="#405BF5" d="M12 2C6.48 2 2 4.02 2 6.5v11C2 19.98 6.48 22 12 22s10-2.02 10-4.5v-11C22 4.02 17.52 2 12 2zm0 3c4.42 0 8 1.34 8 1.5S16.42 8 12 8 4 6.66 4 6.5 7.58 5 12 5z"/></svg>
+                </span>
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python" title="Python" />
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg" alt="Docker" title="Docker" />
+              </div>
+            </a>
+            <a class="proj" href="https://github.com/MRathi2303" target="_blank" rel="noopener">
+              <div class="proj__head">
+                <span class="proj__name" id="edit-p3-name">AI-Assisted DevOps Utility</span>
+                <span class="proj__open">open ↗</span>
+              </div>
+              <p class="proj__desc" id="edit-p3-desc">Auto-detects project stack → generates Dockerfiles via AWS Bedrock AI → CI/CD pipeline with GitHub Actions, OIDC auth, and Trivy vulnerability scanning at every stage.</p>
+              <div class="proj__logos">
+                <span class="svc-icon svc-icon--bedrock" title="AWS Bedrock Generative AI">
+                  <svg viewBox="0 0 24 24"><path fill="#00A4A6" d="M12 2L9.5 9.5 2 12l7.5 2.5L12 22l2.5-7.5L22 12l-7.5-2.5L12 2zM5 5l1.5 3.5L10 10l-3.5 1.5L5 15l-1.5-3.5L0 10l3.5-1.5L5 5z"/></svg>
+                </span>
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/githubactions/githubactions-original.svg" alt="GH Actions" title="GH Actions" />
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python" title="Python" />
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg" alt="Docker" title="Docker" />
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── SKILLS ── -->
+    <div id="skills" class="anchor-scroll"></div>
+    <div class="sec-card js-card" data-cmd="neofetch --stack" data-title="neofetch — bash">
+      <div class="sec-card__bar">
+        <div class="sec-card__btns"><span class="b close"></span><span class="b min"></span><span class="b max"></span></div>
+        <div class="sec-card__title">neofetch — bash</div>
+        <div class="sec-card__spacer"></div>
+        <div class="sec-card__pid">PID 1045</div>
+      </div>
+      <div class="sec-card__body">
+        <div class="sec-card__cmdline">
+          <span class="prompt"><span class="u">moon</span><span class="at">@</span><span class="h">blaze.portfolio</span><span class="c">:</span><span class="p">~</span><span class="d">$</span></span>
+          <span class="js-typewriter"></span><span class="cursor js-caret">█</span>
+        </div>
+        <div class="sec-card__output" hidden>
+          <div class="out stack">
+            <div class="stack__group">
+              <h3>// cloud &amp; infrastructure (aws specific services)</h3>
+              <div class="logos">
+                <span class="logo">
+                  <span class="svc-icon svc-icon--ec2">
+                    <svg viewBox="0 0 24 24"><path fill="#FF9900" d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-2 10h-4v4h-2v-4H7v-2h4V7h2v4h4v2z"/></svg>
+                  </span>
+                  <i>EC2 Compute</i>
+                </span>
+                <span class="logo">
+                  <span class="svc-icon svc-icon--s3">
+                    <svg viewBox="0 0 24 24"><path fill="#7AA116" d="M19 4H5c-1.11 0-2 .9-2 2v12c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 14H5V8h14v10zM7 10h10v2H7z"/></svg>
+                  </span>
+                  <i>S3 Storage</i>
+                </span>
+                <span class="logo">
+                  <span class="svc-icon svc-icon--lambda">
+                    <svg viewBox="0 0 24 24"><path fill="#FF9900" stroke="#FF9900" stroke-width="1" d="M18 4h-3.5L9.5 16.5 7 11H4v2h2l3.5 7.5H13L18 6v-2z"/></svg>
+                  </span>
+                  <i>Lambda λ</i>
+                </span>
+                <span class="logo">
+                  <span class="svc-icon svc-icon--ecs">
+                    <svg viewBox="0 0 24 24"><path fill="#E25241" d="M12 2L2 7v10l10 5 10-5V7L12 2zm0 2.8l7 3.5v7l-7 3.5-7-3.5v-7l7-3.5z"/></svg>
+                  </span>
+                  <i>ECS / ECR</i>
+                </span>
+                <span class="logo">
+                  <span class="svc-icon svc-icon--alb">
+                    <svg viewBox="0 0 24 24"><path fill="#8C4FFF" d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+                  </span>
+                  <i>VPC / ALB</i>
+                </span>
+                <span class="logo">
+                  <span class="svc-icon svc-icon--rds">
+                    <svg viewBox="0 0 24 24"><path fill="#2E27AD" d="M12 3c-4.97 0-9 1.79-9 4v10c0 2.21 4.03 4 9 4s9-1.79 9-4V7c0-2.21-4.03-4-9-4zm0 2c3.87 0 7 1.12 7 2s-3.13 2-7 2-7-1.12-7-2 3.13-2 7-2zm0 14c-3.87 0-7-1.12-7-2v-2.35c1.78.85 4.25 1.35 7 1.35s5.22-.5 7-1.35V17c0 .88-3.13 2-7 2z"/></svg>
+                  </span>
+                  <i>RDS DB</i>
+                </span>
+                <span class="logo">
+                  <span class="svc-icon svc-icon--ddb">
+                    <svg viewBox="0 0 24 24"><path fill="#405BF5" d="M12 2C6.48 2 2 4.02 2 6.5v11C2 19.98 6.48 22 12 22s10-2.02 10-4.5v-11C22 4.02 17.52 2 12 2zm0 3c4.42 0 8 1.34 8 1.5S16.42 8 12 8 4 6.66 4 6.5 7.58 5 12 5z"/></svg>
+                  </span>
+                  <i>DynamoDB</i>
+                </span>
+                <span class="logo">
+                  <span class="svc-icon svc-icon--bedrock">
+                    <svg viewBox="0 0 24 24"><path fill="#00A4A6" d="M12 2L9.5 9.5 2 12l7.5 2.5L12 22l2.5-7.5L22 12l-7.5-2.5L12 2zM5 5l1.5 3.5L10 10l-3.5 1.5L5 15l-1.5-3.5L0 10l3.5-1.5L5 5z"/></svg>
+                  </span>
+                  <i>Bedrock AI</i>
+                </span>
+              </div>
+            </div>
+            <div class="stack__group">
+              <h3>// iac &amp; containers</h3>
+              <div class="logos">
+                <span class="logo"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/terraform/terraform-original.svg" alt="Terraform"><i>Terraform</i></span>
+                <span class="logo"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg" alt="Docker"><i>Docker</i></span>
+              </div>
+            </div>
+            <div class="stack__group">
+              <h3>// ci/cd &amp; tools</h3>
+              <div class="logos">
+                <span class="logo"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/githubactions/githubactions-original.svg" alt="GH Actions"><i>GH Actions</i></span>
+                <span class="logo"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" alt="Git"><i>Git</i></span>
+                <span class="logo"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg" alt="Linux"><i>Linux</i></span>
+                <span class="logo"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bash/bash-original.svg" alt="Bash"><i>Bash</i></span>
+                <span class="logo"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python"><i>Python</i></span>
+              </div>
+            </div>
+            <p class="muted small" id="edit-skills-more"># also: CloudWatch · Auto Scaling · IAM · SES · OIDC · Trivy · Kubernetes · AWS Bedrock</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── CERTIFICATIONS (Interactive Clickable Items) ── -->
+    <div id="certs" class="anchor-scroll"></div>
+    <div class="sec-card js-card" data-cmd="ls -lh ~/certs/ --sort=date" data-title="certs — bash">
+      <div class="sec-card__bar">
+        <div class="sec-card__btns"><span class="b close"></span><span class="b min"></span><span class="b max"></span></div>
+        <div class="sec-card__title">certs — bash (click any certificate to view)</div>
+        <div class="sec-card__spacer"></div>
+        <div class="sec-card__pid">PID 1046</div>
+      </div>
+      <div class="sec-card__body">
+        <div class="sec-card__cmdline">
+          <span class="prompt"><span class="u">moon</span><span class="at">@</span><span class="h">blaze.portfolio</span><span class="c">:</span><span class="p">~</span><span class="d">$</span></span>
+          <span class="js-typewriter"></span><span class="cursor js-caret">█</span>
+        </div>
+        <div class="sec-card__output" hidden>
+          <div class="out certs certs--list">
+            <div class="cert js-cert-item" 
+                 data-cert-name="Cloud Foundations" 
+                 data-cert-issuer="AWS Academy" 
+                 data-cert-date="April 2026" 
+                 data-cert-id="AWS-ACAD-884920" 
+                 data-cert-icon="☁️" 
+                 data-cert-link="https://aws.amazon.com/training/awsacademy/">
+              <div class="cert__icon">☁️</div>
+              <div class="cert__info">
+                <span class="cert__name">Cloud Foundations</span>
+                <span class="cert__issuer">AWS Academy · Apr 2026</span>
+              </div>
+              <span class="cert__view-hint">view certificate ↗</span>
+              <span class="cert__badge cert__badge--ok">verified ✓</span>
+            </div>
+
+            <div class="cert js-cert-item" 
+                 data-cert-name="100 Days of Cloud (AWS)" 
+                 data-cert-issuer="KodeKloud" 
+                 data-cert-date="April 2026" 
+                 data-cert-id="KK-100CLOUD-4921" 
+                 data-cert-icon="🏅" 
+                 data-cert-link="https://kodekloud.com">
+              <div class="cert__icon">🏅</div>
+              <div class="cert__info">
+                <span class="cert__name">100 Days of Cloud (AWS)</span>
+                <span class="cert__issuer">KodeKloud · Apr 2026</span>
+              </div>
+              <span class="cert__view-hint">view certificate ↗</span>
+              <span class="cert__badge cert__badge--ok">verified ✓</span>
+            </div>
+
+            <div class="cert js-cert-item" 
+                 data-cert-name="Kubernetes Level 1 Certification" 
+                 data-cert-issuer="KodeKloud" 
+                 data-cert-date="April 2026" 
+                 data-cert-id="KK-K8S-LVL1-3019" 
+                 data-cert-icon="🚢" 
+                 data-cert-link="https://kodekloud.com">
+              <div class="cert__icon">🚢</div>
+              <div class="cert__info">
+                <span class="cert__name">Kubernetes Level 1</span>
+                <span class="cert__issuer">KodeKloud · Apr 2026</span>
+              </div>
+              <span class="cert__view-hint">view certificate ↗</span>
+              <span class="cert__badge cert__badge--ok">verified ✓</span>
+            </div>
+
+            <div class="cert js-cert-item" 
+                 data-cert-name="Docker for Absolute Beginners" 
+                 data-cert-issuer="KodeKloud" 
+                 data-cert-date="February 2026" 
+                 data-cert-id="KK-DOC-BEGIN-7712" 
+                 data-cert-icon="🐳" 
+                 data-cert-link="https://kodekloud.com">
+              <div class="cert__icon">🐳</div>
+              <div class="cert__info">
+                <span class="cert__name">Docker for Absolute Beginners</span>
+                <span class="cert__issuer">KodeKloud · Feb 2026</span>
+              </div>
+              <span class="cert__view-hint">view certificate ↗</span>
+              <span class="cert__badge cert__badge--ok">verified ✓</span>
+            </div>
+
+            <div class="cert js-cert-item" 
+                 data-cert-name="AWS Basics Certification" 
+                 data-cert-issuer="KodeKloud" 
+                 data-cert-date="January 2026" 
+                 data-cert-id="KK-AWS-BASE-1092" 
+                 data-cert-icon="🏅" 
+                 data-cert-link="https://kodekloud.com">
+              <div class="cert__icon">🏅</div>
+              <div class="cert__info">
+                <span class="cert__name">AWS Basics Certification</span>
+                <span class="cert__issuer">KodeKloud · Jan 2026</span>
+              </div>
+              <span class="cert__view-hint">view certificate ↗</span>
+              <span class="cert__badge cert__badge--ok">verified ✓</span>
+            </div>
+
+            <div class="cert js-cert-item" 
+                 data-cert-name="Introduction to Cloud Computing" 
+                 data-cert-issuer="Infosys Springboard" 
+                 data-cert-date="February 2025" 
+                 data-cert-id="INF-CLOUD-INTRO-5521" 
+                 data-cert-icon="📜" 
+                 data-cert-link="https://infyspringboard.onwingspan.com">
+              <div class="cert__icon">📜</div>
+              <div class="cert__info">
+                <span class="cert__name">Introduction to Cloud Computing</span>
+                <span class="cert__issuer">Infosys Springboard · Feb 2025</span>
+              </div>
+              <span class="cert__view-hint">view certificate ↗</span>
+              <span class="cert__badge">completed</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── CONTACT ── -->
+    <div id="contact" class="anchor-scroll"></div>
+    <div class="sec-card js-card" data-cmd="./contact.sh --verbose" data-title="contact.sh — bash">
+      <div class="sec-card__bar">
+        <div class="sec-card__btns"><span class="b close"></span><span class="b min"></span><span class="b max"></span></div>
+        <div class="sec-card__title">contact.sh — bash</div>
+        <div class="sec-card__spacer"></div>
+        <div class="sec-card__pid">PID 1047</div>
+      </div>
+      <div class="sec-card__body">
+        <div class="sec-card__cmdline">
+          <span class="prompt"><span class="u">moon</span><span class="at">@</span><span class="h">blaze.portfolio</span><span class="c">:</span><span class="p">~</span><span class="d">$</span></span>
+          <span class="js-typewriter"></span><span class="cursor js-caret">█</span>
+        </div>
+        <div class="sec-card__output" hidden>
+          <div class="out contact-out">
+            <div class="exec-log">
+              <div class="exec-line"><span class="exec-dim">Initializing secure contact channel</span><span class="exec-ok">[  OK  ]</span></div>
+              <div class="exec-line"><span class="exec-dim">Verifying PGP identity fingerprint</span><span class="exec-ok">[  OK  ]</span></div>
+              <div class="exec-line"><span class="exec-dim">Loading availability manifest</span><span class="exec-ok">[  OK  ]</span></div>
+              <div class="exec-line"><span class="exec-dim">Resolving preferred contact vectors</span><span class="exec-ok">[  OK  ]</span></div>
+            </div>
+            <div class="contact-manifest">
+              <div class="manifest-row"><span class="manifest-k">STATUS</span><span class="manifest-v ok" id="edit-status-text">🟢 Active — Open to full-time DevOps / Cloud roles &amp; internships</span></div>
+              <div class="manifest-row"><span class="manifest-k">RESPONSE</span><span class="manifest-v" id="edit-response-text">&lt; 24 hours typical turnaround</span></div>
+              <div class="manifest-row"><span class="manifest-k">TIMEZONE</span><span class="manifest-v" id="edit-timezone-text">IST (UTC +5:30) · Remote-first preferred</span></div>
+              <div class="manifest-row"><span class="manifest-k">PREFERRED</span><span class="manifest-v" id="edit-preferred-text">Infrastructure · CI/CD · Cloud-native · Automation</span></div>
+            </div>
+            <div class="contact-channels">
+              <p class="muted small"># connect via:</p>
+              <p class="contact__line"><span class="muted">mail ──▶</span> <a href="mailto:moonrathi111@gmail.com" id="edit-email-link">moonrathi111@gmail.com</a></p>
+              <p class="contact__line"><span class="muted">linkedin ─▶</span> <a href="https://linkedin.com/in/moon-rathi" target="_blank" rel="noopener" id="edit-linkedin-link">linkedin.com/in/moon-rathi</a></p>
+              <p class="contact__line"><span class="muted">github ───▶</span> <a href="https://github.com/MRathi2303" target="_blank" rel="noopener" id="edit-github-link">github.com/MRathi2303</a></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── RESUME ── -->
+    <div id="resume" class="anchor-scroll"></div>
+    <div class="sec-card js-card" data-cmd="wget --secure https://moon.rathi/resume.pdf" data-title="wget — bash">
+      <div class="sec-card__bar">
+        <div class="sec-card__btns"><span class="b close"></span><span class="b min"></span><span class="b max"></span></div>
+        <div class="sec-card__title">wget — bash</div>
+        <div class="sec-card__spacer"></div>
+        <div class="sec-card__pid">PID 1048</div>
+      </div>
+      <div class="sec-card__body">
+        <div class="sec-card__cmdline">
+          <span class="prompt"><span class="u">moon</span><span class="at">@</span><span class="h">blaze.portfolio</span><span class="c">:</span><span class="p">~</span><span class="d">$</span></span>
+          <span class="js-typewriter"></span><span class="cursor js-caret">█</span>
+        </div>
+        <div class="sec-card__output" hidden>
+          <div class="out wget-out">
+            <div class="wget-log">
+              <div class="wget-line dim">--2026-08-18 00:30:00--  https://moon.rathi/resume.pdf</div>
+              <div class="wget-line dim">Resolving moon.rathi (moon.rathi)... 104.21.x.x</div>
+              <div class="wget-line dim">Connecting to moon.rathi:443... connected.</div>
+              <div class="wget-line dim">HTTP request sent, awaiting response... <span class="ok">200 OK</span></div>
+              <div class="wget-line dim">Length: 142,336 (139 K) [application/pdf]</div>
+              <div class="wget-line dim">Saving to: <span style="color:#d1d5db">'Moon_Rathi_Resume.pdf'</span></div>
+              <div class="wget-progress">
+                <div class="progress-bar" id="resume-progress"></div>
+                <span class="progress-text" id="progress-text">0%</span>
+              </div>
+              <div class="wget-line dim" id="wget-done" hidden>2026-08-18 00:30:01 (139 KB/s) — <span class="ok">'Moon_Rathi_Resume.pdf' saved [142336/142336]</span></div>
+            </div>
+            <a class="resume-btn" href="#" download id="resume-dl-btn" style="display:none">
+              <span class="resume-btn__ico">📄</span>
+              <span id="edit-resume-filename">Moon_Rathi_Resume.pdf</span>
+              <span class="resume-btn__dl">↓ download</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- End cursor -->
+    <div class="end-cursor-wrap reveal-block">
+      <div class="cmd cmd--last"><span class="prompt"><span class="u">moon</span><span class="at">@</span><span class="h">blaze.portfolio</span><span class="c">:</span><span class="p">~</span><span class="d">$</span></span> <span class="cursor">█</span></div>
+    </div>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

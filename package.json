@@ -1,0 +1,19 @@
+{
+  "name": "moon-portfolio-fullstack",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Full-stack version of the terminal portfolio with PostgreSQL-backed content editing.",
+  "type": "module",
+  "scripts": {
+    "start": "node server/server.js",
+    "dev": "node --watch server/server.js",
+    "db:init": "node server/init-db.js",
+    "check": "node --check server/server.js && node --check server/store.js && node --check server/init-db.js && node --check public/script.js"
+  },
+  "dependencies": {
+    "pg": "^8.13.1"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
